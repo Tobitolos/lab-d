@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Lab D | 2D CSS Transforms</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: sans-serif;
+            background-repeat: no-repeat;
+        }
+        p {
+            height: 100px;
+            width: 100px;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+        }
+        p#rotate {
+            display: inline-block;
+            background-color: orange;
+            /* Transform + transition */
+            transform: rotate(30deg);
+            transition: transform 0.4s ease;
+        }
+        p#rotate:hover {
+            transform: rotate(20deg) scale(1.1);
+        }
+
+        p#scale {
+            display: inline-block;
+            background-color: purple;
+            /* Transform + transition */
+            transform: scale(0.9);
+            transition: transform 0.4s ease;
+        }
+        p#scale:hover {
+            transform: scale(1.25);
+        }
+
+        p#skew {
+            display: inline-block;
+            background-color: limegreen;
+            /* Transform + transition */
+            transform: skewX(20deg);
+            transition: transform 0.4s ease;
+        }
+        p#skew:hover {
+            transform: skewX(18deg) skewY(6deg);
+        }
+
+        p#translate {
+            display: inline-block;
+            background-color: hotpink;
+            /* Transform + transition */
+            transform: translate(0, 0);
+            transition: transform 0.4s ease;
+        }
+        p#translate:hover {
+            transform: translate(22px, -16px);
+        }
+
+        /* simple looping animation with at least 4 keyframes for the 5th paragraph element */
+        p#animate {
+            display: inline-block;
+            background-color: yellow;
+            animation-name: bounce-spin;
+            animation-duration: 3s ;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+        }
+
+        /* At least 4 keyframes */
+        @keyframes bounce-spin {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                font-size: 5px;
+                left: auto;
+            }
+            25% {
+                transform: translateY(-20px) rotate(90deg);
+                font-size: 15px;
+                left: auto;
+                background-color: gold;
+            }
+            50% {
+                transform: translateY(0) rotate(180deg);
+                font-size: 25px;
+                left: auto;
+                background-color: orange;
+            }
+            75% {
+                transform: translateY(-20px) rotate(270deg);
+                font-size: 15px;
+                left: auto;
+                background-color: gold;
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+                font-size: 5px;
+                left: auto;
+                background-color: yellow;
+            }
+        }
+    </style>
+</head>
+<body>
+    <p id="rotate">Rotate me.</p>
+    <p id="scale">Scale me.</p>
+    <p id="skew">Skew me.</p>
+    <p id="translate">Translate me.</p>
+    <!-- Step 4: 5th paragraph -->
+    <p id="animate">Animate me.</p>
+</body>
+</html>
